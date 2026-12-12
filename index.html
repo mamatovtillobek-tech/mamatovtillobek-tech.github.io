@@ -1,1 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VelvetPulse</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(160deg, #0d0714 0%, #1d0c2e 60%, #2c103b 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(25, 12, 42, 0.92);
+      border: 1px solid rgba(255, 92, 184, 0.45);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.22);
+      color: #e9d5ff;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      color: #ff6ec7;
+    }
+    p {
+      margin: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #e9dcf7;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #f9a8d4;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Telegram Mini App</div>
+    <h1>VelvetPulse</h1>
+    <p>Ilova muvaffaqiyatli ishga tushdi. Endi sahifa ichki qismlari va funksiyalarini rivojlantirishingiz mumkin.</p>
+    <button class="btn" onclick="sinovBosish()">Sinab ko‘rish</button>
+    <div class="status" id="natija"></div>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+
+    function sinovBosish() {
+      document.getElementById("natija").innerText = "Tugma ishlayapti! VelvetPulse faol.";
+    }
+  </script>
+</body>
+</html>
 
