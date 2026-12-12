@@ -17,126 +17,130 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 20px;
     }
-    .app {
+    .card {
       width: 100%;
-      max-width: 400px;
-      background: rgba(25, 12, 42, 0.94);
+      max-width: 380px;
+      background: rgba(25, 12, 42, 0.92);
       border: 1px solid rgba(255, 92, 184, 0.45);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
-    }
-    .header {
+      border-radius: 20px;
+      padding: 28px 22px;
       text-align: center;
-      margin-bottom: 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
     }
     .badge {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(168, 85, 247, 0.24);
+      background: rgba(168, 85, 247, 0.22);
       color: #e9d5ff;
       font-size: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     h1 {
-      margin: 0;
-      font-size: 26px;
+      margin: 0 0 10px;
+      font-size: 28px;
       color: #ff6ec7;
     }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #e9dcf7;
+    }
+    .menu {
+      display: flex;
       gap: 8px;
       margin-bottom: 16px;
     }
-    .tab-btn {
-      padding: 10px 8px;
+    .menu-btn {
+      flex: 1;
+      padding: 9px 6px;
       border: 1px solid rgba(255, 110, 199, 0.35);
-      border-radius: 12px;
+      border-radius: 10px;
       background: rgba(44, 16, 59, 0.75);
       color: #f3e8ff;
       font-size: 13px;
       font-weight: bold;
       cursor: pointer;
     }
-    .tab-btn.active {
+    .menu-btn.active {
       background: linear-gradient(90deg, #9333ea, #ec4899);
       border-color: transparent;
       color: #ffffff;
     }
-    .panel {
-      display: none;
-      background: rgba(15, 7, 26, 0.75);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
     }
-    .panel.active {
-      display: block;
-    }
-    .panel h2 {
-      margin: 0 0 8px;
-      font-size: 19px;
-      color: #f9a8d4;
-    }
-    .panel p {
-      margin: 0;
+    .status {
+      margin-top: 14px;
       font-size: 14px;
-      line-height: 1.5;
-      color: #e9dcf7;
+      color: #f9a8d4;
+      min-height: 20px;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div class="badge">Telegram Mini App</div>
-      <h1>VelvetPulse</h1>
+  <div class="card">
+    <div class="badge">Telegram Mini App</div>
+    <h1>VelvetPulse</h1>
+    <p id="matn">Ilova muvaffaqiyatli ishga tushdi. Quyidagi bo‘limlardan birini tanlang.</p>
+
+    <div class="menu">
+      <button class="menu-btn active" onclick="bolimTanla('asosiy', this)">Asosiy</button>
+      <button class="menu-btn" onclick="bolimTanla('profil', this)">Profil</button>
+      <button class="menu-btn" onclick="bolimTanla('xabar', this)">Xabarlar</button>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="bolimOch('asosiy', this)">Asosiy</button>
-      <button class="tab-btn" onclick="bolimOch('profil', this)">Profil</button>
-      <button class="tab-btn" onclick="bolimOch('xabar', this)">Xabarlar</button>
-    </div>
-
-    <div id="asosiy" class="panel active">
-      <h2>Asosiy sahifa</h2>
-      <p>VelvetPulse ichki bo‘limlari ishga tushdi. Yuqoridagi tugmalar orqali bo‘limlarga o‘ting.</p>
-    </div>
-
-    <div id="profil" class="panel">
-      <h2>Profil bo‘limi</h2>
-      <p id="foydalanuvchi">Foydalanuvchi profili shu yerda ko‘rinadi.</p>
-    </div>
-
-    <div id="xabar" class="panel">
-      <h2>Xabarlar bo‘limi</h2>
-      <p>Yangi xabarlar va bildirishnomalar shu bo‘limga ulanadi.</p>
-    </div>
+    <button class="btn" onclick="sinovBosish()">Sinab ko‘rish</button>
+    <div class="status" id="natija"></div>
   </div>
 
   <script>
+    let joriyBolim = "Asosiy";
+    let ism = "";
+
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
       const user = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
       if (user && user.first_name) {
-        document.getElementById("foydalanuvchi").innerText = "Salom, " + user.first_name + "! Bu sizning profilingiz.";
+        ism = user.first_name;
       }
     }
 
-    function bolimOch(id, tugma) {
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
+    function bolimTanla(tur, tugma) {
+      document.querySelectorAll(".menu-btn").forEach(b => b.classList.remove("active"));
       tugma.classList.add("active");
+      document.getElementById("natija").innerText = "";
+
+      if (tur === "asosiy") {
+        joriyBolim = "Asosiy";
+        document.getElementById("matn").innerText = "Ilova muvaffaqiyatli ishga tushdi. Quyidagi bo‘limlardan birini tanlang.";
+      } else if (tur === "profil") {
+        joriyBolim = "Profil";
+        document.getElementById("matn").innerText = ism
+          ? "Salom, " + ism + "! Bu sizning profil bo‘limingiz."
+          : "Profil bo‘limi ochiq. Foydalanuvchi ma’lumotlari shu yerda ko‘rinadi.";
+      } else if (tur === "xabar") {
+        joriyBolim = "Xabarlar";
+        document.getElementById("matn").innerText = "Xabarlar bo‘limi. Yangi xabarlar va bildirishnomalar shu yerda chiqadi.";
+      }
+    }
+
+    function sinovBosish() {
+      document.getElementById("natija").innerText = joriyBolim + " bo‘limi faol! VelvetPulse ishlayapti.";
     }
   </script>
 </body>
 </html>
-
