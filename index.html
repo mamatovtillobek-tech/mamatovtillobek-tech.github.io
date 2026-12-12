@@ -7,339 +7,59 @@
   <style>
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(180deg, #12061f 0%, #240938 55%, #160524 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #07050c;
       color: #ffffff;
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 72px;
     }
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 25;
+      height: 54px;
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
-      background: rgba(24, 7, 38, 0.95);
-      border-bottom: 1px solid rgba(255, 92, 184, 0.25);
-      backdrop-filter: blur(8px);
+      background: rgba(10, 7, 18, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
     }
     .brand {
       font-size: 21px;
-      font-weight: bold;
-      color: #ff5ec4;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      background: linear-gradient(90deg, #ff5ec4, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .badge-free {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(126, 34, 206, 0.35);
-      border: 1px solid rgba(236, 72, 153, 0.4);
-      color: #f5d0fe;
-      font-size: 12px;
-      font-weight: bold;
-    }
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-    .banner-warn {
-      background: rgba(190, 24, 93, 0.25);
-      border: 1px solid rgba(244, 114, 182, 0.55);
-      color: #fbcfe8;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-    .stories {
+    .top-actions {
       display: flex;
+      align-items: center;
       gap: 14px;
-      padding: 6px 2px 16px;
-      overflow-x: auto;
+      font-size: 20px;
     }
-    .story-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 74px;
-      cursor: pointer;
-    }
-    .story-ring {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 6px;
-    }
-    .story-ring.add {
-      background: transparent;
-      border: 2px dashed #c084fc;
-      padding: 0;
-    }
-    .story-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #2b0d42;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: bold;
+    .icon-btn {
+      background: none;
+      border: none;
       color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px;
     }
-    .story-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .story-label {
+    .spam-banner {
+      background: rgba(225, 29, 72, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      color: #fecdd3;
+      padding: 10px 14px;
       font-size: 12px;
-      color: #f3e8ff;
+      line-height: 1.4;
       text-align: center;
-      max-width: 76px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .card {
-      background: rgba(34, 10, 52, 0.93);
-      border: 1px solid rgba(236, 72, 153, 0.28);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-    }
-    .card h2, .card h3 {
-      margin: 0 0 6px;
-      color: #ffffff;
-    }
-    .card h2 {
-      font-size: 19px;
-    }
-    .card-sub {
-      margin: 0 0 12px;
-      font-size: 13px;
-      color: #d8b4fe;
-      line-height: 1.45;
-    }
-    textarea, input[type="text"] {
-      width: 100%;
-      border-radius: 12px;
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      background: rgba(16, 4, 28, 0.85);
-      color: #ffffff;
-      padding: 11px 12px;
-      font-size: 14px;
-      font-family: Arial, sans-serif;
-      margin-bottom: 10px;
-    }
-    textarea {
-      min-height: 78px;
-      resize: vertical;
-    }
-    .post-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      font-size: 12px;
-      color: #e9d5ff;
-    }
-    .file-btn, .small-btn {
-      padding: 7px 11px;
-      border-radius: 9px;
-      border: none;
-      font-weight: bold;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .file-btn {
-      background: #e5e7eb;
-      color: #111827;
-      display: inline-block;
-    }
-    .small-btn {
-      background: rgba(147, 51, 234, 0.35);
-      color: #f5d0fe;
-      border: 1px solid rgba(236, 72, 153, 0.35);
-    }
-    .small-btn.danger {
-      background: rgba(190, 24, 93, 0.35);
-      color: #fbcfe8;
-    }
-    .adult-check {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: bold;
-      color: #ffffff;
-      cursor: pointer;
-    }
-    .primary-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg, #9333ea, #ec4899);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .post-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .author-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .avatar-sm {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #ec4899;
-    }
-    .post-author {
-      font-size: 15px;
-      font-weight: bold;
-      color: #ffffff;
-    }
-    .post-meta {
-      font-size: 11px;
-      color: #c4b5fd;
-    }
-    .tag-18 {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(190, 24, 93, 0.45);
-      border: 1px solid rgba(244, 114, 182, 0.5);
-      color: #fbcfe8;
-      font-size: 11px;
-      font-weight: bold;
-    }
-    .post-text {
-      margin: 0 0 12px;
-      font-size: 14px;
-      color: #f3e8ff;
-      line-height: 1.45;
-      white-space: pre-wrap;
-    }
-    .post-media {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      border-radius: 14px;
-      display: block;
-      background: #140520;
-      margin-bottom: 10px;
-    }
-    .reactions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .react-btn {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(236, 72, 153, 0.3);
-      background: rgba(20, 6, 32, 0.8);
-      color: #ffffff;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .react-btn.active {
-      background: linear-gradient(90deg, #9333ea, #ec4899);
-      border-color: transparent;
-    }
-    .match-card {
-      border: 1px solid rgba(236, 72, 153, 0.35);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: rgba(18, 5, 30, 0.78);
-    }
-    .match-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-    .match-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #ff5ec4;
-    }
-    .chat-box {
-      max-height: 300px;
-      overflow-y: auto;
-      background: rgba(14, 4, 24, 0.85);
-      border: 1px solid rgba(192, 132, 252, 0.25);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .msg {
-      padding: 9px 12px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-    .msg.me {
-      background: rgba(147, 51, 234, 0.38);
-      border: 1px solid rgba(236, 72, 153, 0.35);
-    }
-    .msg.them {
-      background: rgba(44, 16, 59, 0.9);
-      border: 1px solid rgba(192, 132, 252, 0.25);
-    }
-    .msg-media {
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 10px;
-      margin-top: 6px;
-      display: block;
-    }
-    .ephemeral-note {
-      font-size: 11px;
-      color: #f9a8d4;
-      margin-top: 4px;
-    }
-    .profile-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .profile-avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #ec4899;
     }
     .section {
       display: none;
@@ -347,761 +67,1294 @@
     .section.active {
       display: block;
     }
+
+    /* 1. BOSH SAHIFA (STORIES + POSTS) */
+    .stories-row {
+      display: flex;
+      gap: 14px;
+      padding: 12px 14px 10px;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stories-row::-webkit-scrollbar {
+      display: none;
+    }
+    .story-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 74px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .story-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(45deg, #f59e0b, #ec4899, #9333ea);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .story-ring.seen {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .story-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #07050c;
+    }
+    .story-plus {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #07050c;
+      border: 2px solid #07050c;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .story-name {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #e5e7eb;
+      max-width: 74px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .create-post-box {
+      margin: 12px 14px;
+      background: #130e20;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .create-post-box textarea {
+      width: 100%;
+      min-height: 64px;
+      background: #090611;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      color: #ffffff;
+      padding: 10px;
+      font-size: 13px;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+    .create-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #d1d5db;
+    }
+    .pill-btn {
+      background: #221938;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.primary {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pill-btn.blue {
+      background: #3b82f6;
+      border: none;
+      color: #ffffff;
+    }
+
+    .post-item {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+    }
+    .post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+    }
+    .post-user-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .post-ava {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .post-username {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .post-sub {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+    .badge-18 {
+      background: #be123c;
+      color: #ffe4e6;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+    .post-media {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      display: block;
+      background: #0d0916;
+    }
+    .post-caption {
+      padding: 8px 14px 4px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #f3f4f6;
+      white-space: pre-wrap;
+    }
+    .reactions-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px 0;
+      flex-wrap: wrap;
+    }
+    .react-chip {
+      background: #161024;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .react-chip.active {
+      border-color: #ec4899;
+      background: rgba(236, 72, 153, 0.25);
+    }
+
+    /* 2. TANLASH (MATCH CARD) */
+    .match-wrap {
+      padding: 12px 14px;
+    }
+    .match-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .match-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+    .match-card {
+      position: relative;
+      height: 510px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      background: #140e24;
+    }
+    .match-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .match-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.2) 35%, rgba(7,5,12,0.94) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+    }
+    .match-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .crown-badge {
+      background: #f59e0b;
+      color: #111827;
+      font-size: 13px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+    .match-city {
+      font-size: 14px;
+      color: #e5e7eb;
+      margin-top: 4px;
+    }
+    .match-quote {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    .match-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .circle-act {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #171126;
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .circle-act.like {
+      width: 64px;
+      height: 64px;
+      background: #f59e0b;
+      color: #111827;
+      border: none;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    /* 3. SUHBAT (DM CHAT) */
+    .dm-wrap {
+      padding: 10px 14px;
+    }
+    .dm-user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dm-peer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dm-peer img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .dm-chips {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .dm-stream {
+      min-height: 290px;
+      max-height: 380px;
+      overflow-y: auto;
+      background: #0d0917;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .dm-center-info {
+      text-align: center;
+      margin: 10px 0 14px;
+    }
+    .dm-center-info .big-ava {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 6px;
+    }
+    .dm-msg {
+      max-width: 82%;
+      padding: 9px 12px;
+      border-radius: 16px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .dm-msg.them {
+      background: #231b36;
+      color: #ffffff;
+    }
+    .dm-msg.me {
+      background: linear-gradient(90deg, #7e22ce, #db2777);
+      color: #ffffff;
+      margin-left: auto;
+    }
+    .dm-media {
+      max-width: 210px;
+      max-height: 220px;
+      border-radius: 12px;
+      display: block;
+      margin-top: 6px;
+    }
+    .dm-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #171224;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 6px 10px;
+    }
+    .dm-input-row input[type="text"] {
+      flex: 1;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+      padding: 6px;
+    }
+
+    /* 4. PROFIL (INSTAGRAM PROFILE STYLE) */
+    .prof-wrap {
+      padding: 12px 14px;
+    }
+    .prof-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+    .prof-stats {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+    }
+    .prof-stat-num {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .prof-stat-lbl {
+      font-size: 12px;
+      color: #d1d5db;
+    }
+    .prof-bio-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .prof-bio-text {
+      font-size: 13px;
+      color: #e5e7eb;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .prof-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .prof-btn {
+      background: #231d33;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .discover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .discover-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .disc-card {
+      position: relative;
+      background: #140f22;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .disc-x {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .disc-ava {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 8px;
+      display: block;
+    }
+    .disc-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .disc-sub {
+      font-size: 11px;
+      color: #9ca3af;
+      margin: 2px 0 10px;
+    }
+    .highlights-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .hl-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: #110c1d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    /* BOTTOM NAV */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
+      height: 58px;
       z-index: 30;
+      background: #090611;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: rgba(20, 6, 32, 0.97);
-      border-top: 1px solid rgba(236, 72, 153, 0.25);
-      padding: 8px 4px;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
     }
-    .nav-btn {
+    .bnav-btn {
       background: none;
       border: none;
-      color: #cbd5e1;
+      color: #9ca3af;
+      font-size: 20px;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      cursor: pointer;
-      padding: 4px 2px;
+      justify-content: center;
+      gap: 2px;
     }
-    .nav-btn span.icon {
-      font-size: 18px;
+    .bnav-btn.active {
+      color: #ffffff;
     }
-    .nav-btn.active {
-      color: #ff5ec4;
-      font-weight: bold;
+    .bnav-ava {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid transparent;
     }
-    .modal-backdrop {
+    .bnav-btn.active .bnav-ava {
+      border-color: #ffffff;
+    }
+
+    /* MODAL */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       z-index: 50;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-    .modal-backdrop.open {
+    .modal-bg.open {
       display: flex;
     }
-    .modal-box {
+    .modal-card {
       width: 100%;
-      max-width: 400px;
-      background: #220a34;
-      border: 1px solid #ec4899;
+      max-width: 390px;
+      background: #181129;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px;
+    }
+    .modal-card input, .modal-card textarea {
+      width: 100%;
+      background: #0b0714;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      color: #ffffff;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-family: inherit;
     }
   </style>
 </head>
 <body>
   <div class="topbar">
     <div class="brand">VelvetPulse</div>
-    <div class="badge-free">100% Bepul • Reklamasiz</div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="document.getElementById('postInputMatn').focus()">＋</button>
+      <button class="icon-btn" onclick="tabOch('sec-suhbat', document.getElementById('bnav-chat'))">✈</button>
+    </div>
   </div>
 
-  <div class="container">
-    <div id="spamOgohlantirish" class="banner-warn" style="display:none;"></div>
+  <div id="spamBanner" class="spam-banner" style="display:none;"></div>
 
-    <!-- 1. BOSH SAHIFA -->
-    <div id="sec-bosh" class="section active">
-      <div class="stories" id="hikoyalarPaneli"></div>
-      <input type="file" id="hikoyaFayl" accept="image/*" style="display:none" onchange="hikoyaQoshish(this)" />
+  <!-- 1. BOSH SAHIFA -->
+  <section id="sec-bosh" class="section active">
+    <div class="stories-row" id="storiesRow"></div>
+    <input type="file" id="storyFileInput" accept="image/*" style="display:none" onchange="storyQoshish(this)" />
 
-      <div class="card">
-        <h2>Yangi post joylash</h2>
-        <p class="card-sub">Matn, rasm, video yoki 18+ postlarni joylang. Postlar bosh sahifada kim qo‘ygani bilan ko‘rinadi.</p>
-        <textarea id="postMatn" placeholder="Fikringizni yozing..."></textarea>
-        <div class="post-controls">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <label class="file-btn" for="postFayl">Fayl tanlang</label>
-            <input type="file" id="postFayl" accept="image/*,video/*" style="display:none" onchange="faylNomiChiqqan(this)" />
-            <span id="faylHolat">Hech qanday fayl tanlanmagan</span>
-          </div>
-          <label class="adult-check">
-            <input type="checkbox" id="post18" />
-            <span>18+ rasm/post</span>
-          </label>
+    <div class="create-post-box">
+      <textarea id="postInputMatn" placeholder="Post matnini yozing..."></textarea>
+      <div class="create-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label class="pill-btn" for="postFileInput">Rasm / Video</label>
+          <input type="file" id="postFileInput" accept="image/*,video/*" style="display:none" onchange="postFaylTanlandi(this)" />
+          <span id="postFileLabel">Fayl tanlanmagan</span>
         </div>
-        <button class="primary-btn" onclick="postQoshish()">Postni joylash</button>
+        <label style="display:flex;align-items:center;gap:5px;font-weight:700;cursor:pointer;">
+          <input type="checkbox" id="postIs18" />
+          <span>18+</span>
+        </label>
       </div>
-
-      <div id="postlarRoyxati"></div>
+      <button class="pill-btn primary" onclick="postYaratish()">Post joylash</button>
     </div>
 
-    <!-- 2. TANLASH -->
-    <div id="sec-tanlash" class="section">
-      <div class="card">
-        <h2>Tanlash</h2>
-        <p class="card-sub">Haqiqiy foydalanuvchilar profillari. Yoqqan odamga Like bosing — darhol chat ochiladi.</p>
-        <div id="tanlashRoyxati"></div>
+    <div id="feedList"></div>
+  </section>
+
+  <!-- 2. TANLASH -->
+  <section id="sec-tanlash" class="section">
+    <div class="match-wrap">
+      <div class="match-top-bar">
+        <div class="match-title">✨ TANLASH</div>
+        <button class="pill-btn" onclick="matchIdx = (matchIdx + 1) % USERS.length; matchChiz();">Keyingisi ↻</button>
       </div>
+      <div id="matchContainer"></div>
     </div>
+  </section>
 
-    <!-- 3. YOQTIRISH -->
-    <div id="sec-yoqtirish" class="section">
-      <div class="card">
-        <h2>Yoqtirish</h2>
-        <p class="card-sub">Siz layk bosgan foydalanuvchilar va sizga layk bosgan profillar.</p>
-        <div id="yoqtirishRoyxati"></div>
-      </div>
-    </div>
-
-    <!-- 4. SUHBAT -->
-    <div id="sec-suhbat" class="section">
-      <div class="card">
-        <h2>Suhbat</h2>
-        <p class="card-sub">Shaxsiy chat. O‘chib ketadigan rasm/video yuborish mumkin. Haqorat qilinsa bloklash va 15 kunlik spam qo‘llash mumkin. Skrinshotda 30 kunlik spam ogohlantiruvi beriladi.</p>
-
-        <div id="chatFoydalanuvchiTanlash" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <strong id="chatSarlavha">Suhbat tanlang</strong>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="small-btn" onclick="suhbatBlokla()">Bloklash</button>
-            <button class="small-btn danger" onclick="suhbatSpam15Kun()">15 kun Spam</button>
-          </div>
-        </div>
-
-        <div class="chat-box" id="chatXabarlar"></div>
-
-        <input type="text" id="chatMatn" placeholder="Xabar yozing..." />
-        <div class="post-controls">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <label class="file-btn" for="chatMediaFayl">Rasm/Video</label>
-            <input type="file" id="chatMediaFayl" accept="image/*,video/*" style="display:none" onchange="chatMediaTanlandi(this)" />
-            <span id="chatMediaNomi">Fayl tanlanmagan</span>
-          </div>
-          <label class="adult-check">
-            <input type="checkbox" id="ochibKetuvchi" checked />
-            <span>Ko‘rilgach o‘chsin</span>
-          </label>
-        </div>
-        <button class="primary-btn" onclick="xabarYuborish()">Yuborish</button>
-      </div>
-    </div>
-
-    <!-- 5. PROFIL -->
-    <div id="sec-profil" class="section">
-      <div class="card">
-        <h2>Mening profilim</h2>
-        <div class="profile-head">
-          <img id="profilRasm" class="profile-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80" alt="Profil rasmi" />
+  <!-- 3. SUHBAT -->
+  <section id="sec-suhbat" class="section">
+    <div class="dm-wrap">
+      <div class="dm-user-bar">
+        <div class="dm-peer">
+          <button class="icon-btn" onclick="tabOch('sec-bosh', document.getElementById('bnav-home'))">←</button>
+          <img id="dmPeerAva" src="" alt="" />
           <div>
-            <div id="profilIsmKo‘rinish" style="font-size:18px;font-weight:bold;">Foydalanuvchi</div>
-            <div id="profilBioKo‘rinish" style="font-size:13px;color:#d8b4fe;margin-top:4px;">Bio kiritilmagan</div>
-            <div id="profilHolatBadge" style="font-size:12px;color:#f9a8d4;margin-top:4px;">Holat: Faol</div>
+            <div id="dmPeerName" style="font-size:14px;font-weight:700;"></div>
+            <div id="dmPeerSub" style="font-size:11px;color:#9ca3af;"></div>
           </div>
         </div>
-
-        <label class="file-btn" for="profilRasmFayl" style="margin-bottom:10px;">Profil rasmini o‘zgartirish</label>
-        <input type="file" id="profilRasmFayl" accept="image/*" style="display:none" onchange="profilRasmYangila(this)" />
-
-        <input type="text" id="profilIsmInput" placeholder="Ismingizni kiriting..." />
-        <input type="text" id="profilBioInput" placeholder="Qisqacha bio (masalan: Toshkent, musiqachi)..." />
-        <button class="primary-btn" onclick="profilSaqlash()">Profilni saqlash</button>
+        <div style="display:flex;gap:6px;">
+          <button class="pill-btn" onclick="foydalanuvchiBlokla()">Bloklash</button>
+          <button class="pill-btn" style="background:#881337;border:none;" onclick="spam15KunQolla()">15k Spam</button>
+        </div>
       </div>
+
+      <div class="dm-chips" id="dmUserChips"></div>
+
+      <div class="dm-stream" id="dmStream"></div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:12px;color:#d1d5db;">
+        <span id="dmMediaName">O‘chib ketadigan media tanlanmagan</span>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" id="dmEphemeralCheck" checked />
+          <span>Ko‘rilgach o‘chsin</span>
+        </label>
+      </div>
+
+      <div class="dm-input-row">
+        <button class="icon-btn" onclick="document.getElementById('dmMediaInput').click()">📷</button>
+        <input type="file" id="dmMediaInput" accept="image/*,video/*" style="display:none" onchange="dmMediaTanlandi(this)" />
+        <input type="text" id="dmTextInput" placeholder="Message..." onkeydown="if(event.key==='Enter') dmYuborish()" />
+        <button class="pill-btn" onclick="dmYuborish()">Yuborish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROFIL -->
+  <section id="sec-profil" class="section">
+    <div class="prof-wrap">
+      <div class="prof-top">
+        <div class="story-ring" style="width:82px;height:82px;cursor:pointer;" onclick="document.getElementById('profAvaInput').click()">
+          <img id="profAvaImg" class="story-avatar" src="" alt="Profil" />
+          <div class="story-plus">+</div>
+        </div>
+        <input type="file" id="profAvaInput" accept="image/*" style="display:none" onchange="profRasmOzgartir(this)" />
+
+        <div class="prof-stats">
+          <div>
+            <div class="prof-stat-num" id="profPostsCount">0</div>
+            <div class="prof-stat-lbl">posts</div>
+          </div>
+          <div>
+            <div class="prof-stat-num" id="profFollowersCount">30</div>
+            <div class="prof-stat-lbl">followers</div>
+          </div>
+          <div>
+            <div class="prof-stat-num" id="profFollowingCount">10</div>
+            <div class="prof-stat-lbl">following</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prof-bio-name" id="profDisplayName">Foydalanuvchi</div>
+      <div class="prof-bio-text" id="profDisplayBio">Blogger • VelvetPulse</div>
+
+      <div class="prof-btns">
+        <button class="prof-btn" onclick="profModalOch()">Edit profile</button>
+        <button class="prof-btn" onclick="profilUlash()">Share profile</button>
+        <button class="prof-btn" onclick="tabOch('sec-tanlash', document.getElementById('bnav-match'))">👤+</button>
+      </div>
+
+      <div class="discover-head">
+        <span>Discover people</span>
+        <span style="color:#60a5fa;cursor:pointer;" onclick="tabOch('sec-tanlash', document.getElementById('bnav-match'))">See all</span>
+      </div>
+      <div class="discover-row" id="discoverGrid"></div>
+
+      <div class="discover-head">
+        <span>Highlights</span>
+        <span>⌄</span>
+      </div>
+      <div class="highlights-row">
+        <div class="story-col" onclick="document.getElementById('storyFileInput').click()">
+          <div class="hl-circle">+</div>
+          <div class="story-name">New</div>
+        </div>
+        <div class="story-col"><div class="hl-circle">✨</div><div class="story-name">18+</div></div>
+        <div class="story-col"><div class="hl-circle">💬</div><div class="story-name">Chat</div></div>
+        <div class="story-col"><div class="hl-circle">🔥</div><div class="story-name">Top</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY VIEWERS MODAL -->
+  <div class="modal-bg" id="storyModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-card">
+      <h3 id="sModalTitle" style="margin:0 0 8px;"></h3>
+      <img id="sModalImg" src="" alt="" style="width:100%;max-height:250px;object-fit:cover;border-radius:12px;margin-bottom:10px;" />
+      <div style="font-size:12px;font-weight:700;color:#f472b6;margin-bottom:4px;">Ko‘rganlar:</div>
+      <ul id="sModalViewers" style="margin:0 0 12px;padding-left:18px;font-size:13px;"></ul>
+      <button class="pill-btn primary" onclick="document.getElementById('storyModal').classList.remove('open')">Yopish</button>
     </div>
   </div>
 
-  <!-- HIKOYANI KIM KO'RGANI MODAL OYNASI -->
-  <div class="modal-backdrop" id="hikoyaModal" onclick="if(event.target===this) hikoyaModalYop()">
-    <div class="modal-box">
-      <h3 id="modalHikoyaSarlavha">Hikoya</h3>
-      <img id="modalHikoyaRasm" src="" alt="Hikoya" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:10px;" />
-      <p id="modalHikoyaMatn" class="card-sub"></p>
-      <div style="font-size:13px;font-weight:bold;color:#ff5ec4;margin-bottom:6px;">Hikoyani ko‘rganlar:</div>
-      <ul id="modalHikoyaKoruvchilar" style="margin:0 0 14px;padding-left:18px;font-size:13px;color:#e9d5ff;"></ul>
-      <button class="primary-btn" onclick="hikoyaModalYop()">Yopish</button>
+  <!-- EDIT PROFILE MODAL -->
+  <div class="modal-bg" id="editProfModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-card">
+      <h3 style="margin:0 0 12px;">Profilni tahrirlash</h3>
+      <input type="text" id="editNameInp" placeholder="Ismingiz" />
+      <input type="text" id="editHandleInp" placeholder="@username" />
+      <textarea id="editBioInp" placeholder="Bio yozing..."></textarea>
+      <button class="pill-btn primary" onclick="profSaqlash()">Saqlash</button>
     </div>
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="menyuOch('sec-bosh', this)">
-      <span class="icon">🏠</span>
-      <span>Bosh sahifa</span>
-    </button>
-    <button class="nav-btn" onclick="menyuOch('sec-tanlash', this)">
-      <span class="icon">🔥</span>
-      <span>Tanlash</span>
-    </button>
-    <button class="nav-btn" onclick="menyuOch('sec-yoqtirish', this)">
-      <span class="icon">💖</span>
-      <span>Yoqtirish</span>
-    </button>
-    <button class="nav-btn" onclick="menyuOch('sec-suhbat', this)">
-      <span class="icon">💬</span>
-      <span>Suhbat</span>
-    </button>
-    <button class="nav-btn" onclick="menyuOch('sec-profil', this)">
-      <span class="icon">👤</span>
-      <span>Profil</span>
+    <button id="bnav-home" class="bnav-btn active" onclick="tabOch('sec-bosh', this)">🏠</button>
+    <button id="bnav-match" class="bnav-btn" onclick="tabOch('sec-tanlash', this)">🔥</button>
+    <button id="bnav-chat" class="bnav-btn" onclick="tabOch('sec-suhbat', this)">✈</button>
+    <button id="bnav-prof" class="bnav-btn" onclick="tabOch('sec-profil', this)">
+      <img id="bnavProfImg" class="bnav-ava" src="" alt="" />
     </button>
   </nav>
 
   <script>
-    const HAQIQIY_ODAMLAR = [
+    const USERS = [
       {
         id: "u1",
-        ism: "Madina",
-        yosh: 21,
-        shahar: "Toshkent",
-        bio: "Kino, qahva va kechki sayrlar.",
-        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80"
+        name: "Quvonchbek",
+        handle: "quvonchbek_21",
+        age: 21,
+        city: "Qashqadaryo",
+        quote: "93 u 319 u 59 u 09",
+        bio: "Yangi tanishuvlar va jonli suhbatlar.",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80",
+        followedBy: "Suggested for you"
       },
       {
         id: "u2",
-        ism: "Azizbek",
-        yosh: 23,
-        shahar: "Samarqand",
-        bio: "Foto, dizayn va yangi tanishuvlar.",
-        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80"
+        name: "Madina",
+        handle: "madina_uz",
+        age: 22,
+        city: "Toshkent",
+        quote: "Kechki sayr va yaxshi kayfiyat ✨",
+        bio: "Foto, musiqa va samimiyat.",
+        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80",
+        followedBy: "Followed by sur0j.202"
       },
       {
         id: "u3",
-        ism: "Nilufar",
-        yosh: 22,
-        shahar: "Xorazm",
-        bio: "Kitob, sayohat va samimiy suhbat.",
-        avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&q=80"
+        name: "Nilufar",
+        handle: "nilufar_x",
+        age: 20,
+        city: "Xorazm",
+        quote: "Har kun yangi hikoya.",
+        bio: "Sayohatchi va ijodkor.",
+        avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&q=80",
+        followedBy: "Suggested for you"
       }
     ];
 
-    const REAKSIYALAR = ["❤️", "🔥", "😂", "😮", "👏"];
-    const HAQORAT_SOZLAR = ["ahmoq", "tentak", "axlat", "iflos", "la'nati", "lanati", "jinni", "mol", "eshshak"];
+    const EMOJIS = ["❤️", "🔥", "😂", "😮", "👏"];
+    const BAD_WORDS = ["ahmoq", "tentak", "iflos", "axlat", "jinni", "la'nati", "lanati", "eshshak", "mol"];
 
     const state = {
-      men: {
-        id: "me",
-        ism: "Foydalanuvchi",
-        bio: "Yangi foydalanuvchi",
-        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80",
+      me: {
+        name: "Foydalanuvchi",
+        handle: "foydalanuvchi_01",
+        bio: "Blogger • VelvetPulse",
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80",
+        followers: 30,
+        following: 10,
         spamUntil: 0
       },
-      hikoyalar: [
+      stories: [
         {
-          id: "h1",
-          muallif: "Madina",
+          id: "st1",
+          owner: "Madina",
           avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80",
-          rasm: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80",
-          matn: "Bugungi kayfiyat a’lo!",
-          korganlar: ["Azizbek", "Nilufar"]
+          img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80",
+          viewers: ["Quvonchbek", "Nilufar"]
         },
         {
-          id: "h2",
-          muallif: "Azizbek",
+          id: "st2",
+          owner: "Quvonchbek",
           avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80",
-          rasm: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80",
-          matn: "Yangi kadrlar tayyor.",
-          korganlar: ["Madina"]
+          img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80",
+          viewers: ["Madina"]
         }
       ],
-      postlar: [
+      posts: [
         {
           id: "p1",
-          muallif: "Madina",
+          author: "Madina",
+          handle: "madina_uz",
           avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80",
-          vaqt: "Hozirgina",
-          matn: "VelvetPulse’da yangi tanishuvlar va jonli muhit!",
-          mediaUrl: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700&q=80",
+          text: "VelvetPulse lentasiga xush kelibsiz! Post qo‘shing va reaksiya bildiring.",
+          mediaUrl: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=80",
           mediaType: "image",
-          is18: false,
-          reaksiyalar: { "❤️": 3, "🔥": 2, "😂": 0, "😮": 0, "👏": 1 },
-          menBosganReaksiya: null
+          is18: true,
+          counts: { "❤️": 4, "🔥": 2, "😂": 0, "😮": 1, "👏": 1 },
+          myReact: null
         }
       ],
-      yoqtirilganlar: [],
-      bloklanganlar: [],
-      spam15Kunlik: {},
-      suhbatlar: {
+      chats: {
         u1: [
           {
-            kimdan: "u1",
-            matn: "Salom! Profilim sizga yoqdimi?",
+            id: "m1",
+            fromMe: false,
+            text: "Salom! Yozishma uchun rahmat.",
             mediaUrl: "",
             mediaType: "",
-            ochibKetuvchi: false,
-            korildi: true
+            ephemeral: false,
+            seen: true
           }
         ],
         u2: [],
         u3: []
       },
-      faolChatId: "u1"
+      activeChatId: "u1",
+      blockedIds: [],
+      spam15Map: {},
+      followingIds: [],
+      dismissedDiscover: []
     };
+
+    let matchIdx = 0;
+    let pendingPostFile = null;
+    let pendingDmFile = null;
 
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
       const tgUser = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
       if (tgUser && tgUser.first_name) {
-        state.men.ism = tgUser.first_name;
+        state.me.name = tgUser.first_name;
+        if (tgUser.username) state.me.handle = tgUser.username;
       }
     }
 
-    function spamFaolmi() {
-      return state.men.spamUntil && Date.now() < state.men.spamUntil;
+    function spamActive() {
+      return state.me.spamUntil && Date.now() < state.me.spamUntil;
     }
 
-    function spamQoyish(kun) {
-      state.men.spamUntil = Date.now() + kun * 24 * 60 * 60 * 1000;
-      spamHolatiniYangila();
+    function setSpamDays(days) {
+      state.me.spamUntil = Date.now() + days * 24 * 60 * 60 * 1000;
+      renderSpamBanner();
     }
 
-    function spamHolatiniYangila() {
-      const box = document.getElementById("spamOgohlantirish");
-      const badge = document.getElementById("profilHolatBadge");
-      if (spamFaolmi()) {
-        const qolganKun = Math.ceil((state.men.spamUntil - Date.now()) / (24 * 60 * 60 * 1000));
-        box.style.display = "block";
-        box.innerText = "Diqqat: Sizda vaqtinchalik SPAM cheklovi bor. Taxminan " + qolganKun + " kun qoldi.";
-        badge.innerText = "Holat: SPAM (" + qolganKun + " kun)";
+    function renderSpamBanner() {
+      const el = document.getElementById("spamBanner");
+      if (spamActive()) {
+        const daysLeft = Math.ceil((state.me.spamUntil - Date.now()) / (24 * 60 * 60 * 1000));
+        el.style.display = "block";
+        el.innerText = "SPAM cheklovi faol: " + daysLeft + " kun qoldi.";
       } else {
-        box.style.display = "none";
-        badge.innerText = "Holat: Faol";
+        el.style.display = "none";
       }
     }
 
-    function menyuOch(secId, tugma) {
+    function tabOch(secId, btnEl) {
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById(secId).classList.add("active");
-      tugma.classList.add("active");
-      hammasiniChiz();
+      if (btnEl) btnEl.classList.add("active");
+      renderAll();
     }
 
-    function profilYuklash() {
-      document.getElementById("profilRasm").src = state.men.avatar;
-      document.getElementById("profilIsmKo‘rinish").innerText = state.men.ism;
-      document.getElementById("profilBioKo‘rinish").innerText = state.men.bio;
-      document.getElementById("profilIsmInput").value = state.men.ism;
-      document.getElementById("profilBioInput").value = state.men.bio;
-      spamHolatiniYangila();
-    }
-
-    function profilRasmYangila(input) {
-      if (input.files && input.files[0]) {
-        state.men.avatar = URL.createObjectURL(input.files[0]);
-        profilYuklash();
-        hikoyalarniChiz();
-        postlarniChiz();
-      }
-    }
-
-    function profilSaqlash() {
-      const yangiIsm = document.getElementById("profilIsmInput").value.trim();
-      const yangiBio = document.getElementById("profilBioInput").value.trim();
-      if (yangiIsm) state.men.ism = yangiIsm;
-      state.men.bio = yangiBio || "Bio kiritilmagan";
-      profilYuklash();
-      hikoyalarniChiz();
-      postlarniChiz();
-      alert("Profil ma’lumotlari saqlandi!");
-    }
-
-    function hikoyalarniChiz() {
-      const panel = document.getElementById("hikoyalarPaneli");
+    function renderStories() {
+      const row = document.getElementById("storiesRow");
       let html = `
-        <div class="story-item" onclick="document.getElementById('hikoyaFayl').click()">
-          <div class="story-ring add"><div class="story-inner">+</div></div>
-          <div class="story-label">Hikoya qo‘sh</div>
+        <div class="story-col" onclick="document.getElementById('storyFileInput').click()">
+          <div class="story-ring seen">
+            <img class="story-avatar" src="${state.me.avatar}" alt="Your story" />
+            <div class="story-plus">+</div>
+          </div>
+          <div class="story-name">Your story</div>
         </div>
       `;
-
-      state.hikoyalar.forEach(h => {
+      state.stories.forEach(st => {
         html += `
-          <div class="story-item" onclick="hikoyaniOch('${h.id}')">
+          <div class="story-col" onclick="openStory('${st.id}')">
             <div class="story-ring">
-              <div class="story-inner"><img src="${h.avatar}" alt="${h.muallif}" /></div>
+              <img class="story-avatar" src="${st.avatar}" alt="${st.owner}" />
             </div>
-            <div class="story-label">${h.muallif}</div>
+            <div class="story-name">${st.owner}</div>
           </div>
         `;
       });
-
-      panel.innerHTML = html;
+      row.innerHTML = html;
     }
 
-    function hikoyaQoshish(input) {
-      if (spamFaolmi()) {
-        alert("Spam cheklovi vaqtida yangi hikoya qo‘sha olmaysiz.");
-        return;
-      }
+    function storyQoshish(input) {
+      if (spamActive()) return alert("Spam vaqtida hikoya qo‘shib bo‘lmaydi.");
       if (input.files && input.files[0]) {
         const url = URL.createObjectURL(input.files[0]);
-        state.hikoyalar.unshift({
-          id: "h_" + Date.now(),
-          muallif: state.men.ism,
-          avatar: state.men.avatar,
-          rasm: url,
-          matn: state.men.ism + "ning yangi hikoyasi",
-          korganlar: []
+        state.stories.unshift({
+          id: "st_" + Date.now(),
+          owner: state.me.name,
+          avatar: state.me.avatar,
+          img: url,
+          viewers: []
         });
         input.value = "";
-        hikoyalarniChiz();
+        renderStories();
       }
     }
 
-    function hikoyaniOch(id) {
-      const h = state.hikoyalar.find(x => x.id === id);
-      if (!h) return;
-      if (!h.korganlar.includes(state.men.ism)) {
-        h.korganlar.push(state.men.ism);
+    function openStory(id) {
+      const st = state.stories.find(x => x.id === id);
+      if (!st) return;
+      if (!st.viewers.includes(state.me.name)) {
+        st.viewers.push(state.me.name);
       }
-      document.getElementById("modalHikoyaSarlavha").innerText = h.muallif + " hikoyasi";
-      document.getElementById("modalHikoyaRasm").src = h.rasm;
-      document.getElementById("modalHikoyaMatn").innerText = h.matn;
-      const ul = document.getElementById("modalHikoyaKoruvchilar");
-      ul.innerHTML = h.korganlar.length
-        ? h.korganlar.map(k => `<li>${k}</li>`).join("")
-        : "<li>Hali hech kim ko‘rmagan</li>";
-      document.getElementById("hikoyaModal").classList.add("open");
+      document.getElementById("sModalTitle").innerText = st.owner + " hikoyasi";
+      document.getElementById("sModalImg").src = st.img;
+      document.getElementById("sModalViewers").innerHTML = st.viewers.length
+        ? st.viewers.map(v => `<li>${v}</li>`).join("")
+        : "<li>Hali ko‘rilmagan</li>";
+      document.getElementById("storyModal").classList.add("open");
     }
 
-    function hikoyaModalYop() {
-      document.getElementById("hikoyaModal").classList.remove("open");
+    function postFaylTanlandi(input) {
+      pendingPostFile = (input.files && input.files[0]) || null;
+      document.getElementById("postFileLabel").innerText = pendingPostFile ? pendingPostFile.name : "Fayl tanlanmagan";
     }
 
-    function faylNomiChiqqan(input) {
-      const holat = document.getElementById("faylHolat");
-      holat.innerText = input.files && input.files[0] ? input.files[0].name : "Hech qanday fayl tanlanmagan";
-    }
-
-    function postQoshish() {
-      if (spamFaolmi()) {
-        alert("Spam cheklovi vaqtida post joylay olmaysiz.");
-        return;
-      }
-      const matnEl = document.getElementById("postMatn");
-      const faylEl = document.getElementById("postFayl");
-      const is18 = document.getElementById("post18").checked;
-      const matn = matnEl.value.trim();
-      const fayl = faylEl.files && faylEl.files[0];
-
-      if (!matn && !fayl) {
-        alert("Matn yozing yoki rasm/video tanlang.");
-        return;
-      }
+    function postYaratish() {
+      if (spamActive()) return alert("Spam vaqtida post joylab bo‘lmaydi.");
+      const ta = document.getElementById("postInputMatn");
+      const text = ta.value.trim();
+      const is18 = document.getElementById("postIs18").checked;
+      if (!text && !pendingPostFile) return alert("Matn yozing yoki fayl tanlang.");
 
       let mediaUrl = "";
       let mediaType = "";
-      if (fayl) {
-        mediaUrl = URL.createObjectURL(fayl);
-        mediaType = fayl.type.startsWith("video/") ? "video" : "image";
+      if (pendingPostFile) {
+        mediaUrl = URL.createObjectURL(pendingPostFile);
+        mediaType = pendingPostFile.type.startsWith("video/") ? "video" : "image";
       }
 
-      state.postlar.unshift({
+      state.posts.unshift({
         id: "p_" + Date.now(),
-        muallif: state.men.ism,
-        avatar: state.men.avatar,
-        vaqt: "Hozirgina",
-        matn,
+        author: state.me.name,
+        handle: state.me.handle,
+        avatar: state.me.avatar,
+        text,
         mediaUrl,
         mediaType,
         is18,
-        reaksiyalar: { "❤️": 0, "🔥": 0, "😂": 0, "😮": 0, "👏": 0 },
-        menBosganReaksiya: null
+        counts: { "❤️": 0, "🔥": 0, "😂": 0, "😮": 0, "👏": 0 },
+        myReact: null
       });
 
-      matnEl.value = "";
-      faylEl.value = "";
-      document.getElementById("post18").checked = false;
-      document.getElementById("faylHolat").innerText = "Hech qanday fayl tanlanmagan";
-      postlarniChiz();
+      ta.value = "";
+      pendingPostFile = null;
+      document.getElementById("postFileInput").value = "";
+      document.getElementById("postFileLabel").innerText = "Fayl tanlanmagan";
+      document.getElementById("postIs18").checked = false;
+      renderFeed();
+      renderProfile();
     }
 
-    function reaksiyaBosish(postId, emoji) {
-      const post = state.postlar.find(p => p.id === postId);
-      if (!post) return;
-
-      if (post.menBosganReaksiya === emoji) {
-        post.reaksiyalar[emoji] = Math.max(0, post.reaksiyalar[emoji] - 1);
-        post.menBosganReaksiya = null;
+    function toggleReaction(postId, emoji) {
+      const p = state.posts.find(x => x.id === postId);
+      if (!p) return;
+      if (p.myReact === emoji) {
+        p.counts[emoji] = Math.max(0, p.counts[emoji] - 1);
+        p.myReact = null;
       } else {
-        if (post.menBosganReaksiya) {
-          const old = post.menBosganReaksiya;
-          post.reaksiyalar[old] = Math.max(0, post.reaksiyalar[old] - 1);
+        if (p.myReact) {
+          p.counts[p.myReact] = Math.max(0, p.counts[p.myReact] - 1);
         }
-        post.reaksiyalar[emoji] = (post.reaksiyalar[emoji] || 0) + 1;
-        post.menBosganReaksiya = emoji;
+        p.counts[emoji] = (p.counts[emoji] || 0) + 1;
+        p.myReact = emoji;
       }
-      postlarniChiz();
+      renderFeed();
     }
 
-    function postlarniChiz() {
-      const box = document.getElementById("postlarRoyxati");
-      if (!state.postlar.length) {
-        box.innerHTML = `<div class="card"><p class="card-sub">Hali postlar yo‘q. Birinchi postni joylang!</p></div>`;
-        return;
-      }
-
-      box.innerHTML = state.postlar.map(p => {
+    function renderFeed() {
+      const box = document.getElementById("feedList");
+      box.innerHTML = state.posts.map(p => {
         let mediaHtml = "";
         if (p.mediaUrl) {
           mediaHtml = p.mediaType === "video"
             ? `<video class="post-media" src="${p.mediaUrl}" controls></video>`
-            : `<img class="post-media" src="${p.mediaUrl}" alt="Post rasmi" />`;
+            : `<img class="post-media" src="${p.mediaUrl}" alt="Post" />`;
         }
-
-        const reactHtml = REAKSIYALAR.map(emo => {
-          const soni = p.reaksiyalar[emo] || 0;
-          const activeClass = p.menBosganReaksiya === emo ? "active" : "";
-          return `<button class="react-btn ${activeClass}" onclick="reaksiyaBosish('${p.id}', '${emo}')">${emo} ${soni}</button>`;
+        const reactHtml = EMOJIS.map(em => {
+          const active = p.myReact === em ? "active" : "";
+          return `<button class="react-chip ${active}" onclick="toggleReaction('${p.id}', '${em}')">${em} ${p.counts[em] || 0}</button>`;
         }).join("");
 
         return `
-          <div class="card">
-            <div class="post-header">
-              <div class="author-box">
-                <img class="avatar-sm" src="${p.avatar}" alt="${p.muallif}" />
+          <div class="post-item">
+            <div class="post-head">
+              <div class="post-user-left">
+                <img class="post-ava" src="${p.avatar}" alt="${p.author}" />
                 <div>
-                  <div class="post-author">${p.muallif}</div>
-                  <div class="post-meta">Joylagan foydalanuvchi • ${p.vaqt}</div>
+                  <div class="post-username">${p.author}${p.is18 ? '<span class="badge-18">18+</span>' : ''}</div>
+                  <div class="post-sub">@${p.handle}</div>
                 </div>
               </div>
-              ${p.is18 ? '<div class="tag-18">18+</div>' : ''}
+              <span style="color:#9ca3af;">⋮</span>
             </div>
-            ${p.matn ? `<p class="post-text">${p.matn}</p>` : ''}
             ${mediaHtml}
-            <div class="reactions">${reactHtml}</div>
+            ${p.text ? `<div class="post-caption"><b>${p.author}</b> ${p.text}</div>` : ""}
+            <div class="reactions-bar">${reactHtml}</div>
           </div>
         `;
       }).join("");
     }
 
-    function tanlashChiz() {
-      const box = document.getElementById("tanlashRoyxati");
-      const ochiqOdamlar = HAQIQIY_ODAMLAR.filter(o => !state.bloklanganlar.includes(o.id));
-      box.innerHTML = ochiqOdamlar.map(o => {
-        const liked = state.yoqtirilganlar.includes(o.id);
-        return `
-          <div class="match-card">
-            <div class="match-top">
-              <img class="match-avatar" src="${o.avatar}" alt="${o.ism}" />
-              <div>
-                <div style="font-size:16px;font-weight:bold;">${o.ism}, ${o.yosh}</div>
-                <div style="font-size:12px;color:#d8b4fe;">${o.shahar} • Haqiqiy profil</div>
-                <div style="font-size:13px;color:#f3e8ff;margin-top:4px;">${o.bio}</div>
-              </div>
-            </div>
-            <button class="primary-btn" onclick="profilgaLikeBos('${o.id}')">
-              ${liked ? "💖 Yoqtirilgan — Chatga o‘tish" : "👍 Like bosish va Chat ochish"}
-            </button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function profilgaLikeBos(userId) {
-      if (!state.yoqtirilganlar.includes(userId)) {
-        state.yoqtirilganlar.push(userId);
-      }
-      state.faolChatId = userId;
-      const chatTabBtn = document.querySelectorAll(".nav-btn")[3];
-      menyuOch("sec-suhbat", chatTabBtn);
-    }
-
-    function yoqtirishChiz() {
-      const box = document.getElementById("yoqtirishRoyxati");
-      if (!state.yoqtirilganlar.length) {
-        box.innerHTML = `<p class="card-sub">Hali hech kimga Like bosilmagan. Tanlash bo‘limidan odam tanlang.</p>`;
+    function renderMatch() {
+      const box = document.getElementById("matchContainer");
+      const avail = USERS.filter(u => !state.blockedIds.includes(u.id));
+      if (!avail.length) {
+        box.innerHTML = `<div style="padding:20px;text-align:center;color:#9ca3af;">Foydalanuvchilar qolmadi.</div>`;
         return;
       }
-
-      box.innerHTML = state.yoqtirilganlar.map(id => {
-        const o = HAQIQIY_ODAMLAR.find(x => x.id === id);
-        if (!o) return "";
-        return `
-          <div class="match-card">
-            <div class="match-top">
-              <img class="match-avatar" src="${o.avatar}" alt="${o.ism}" />
-              <div style="flex:1;">
-                <div style="font-size:15px;font-weight:bold;">${o.ism} (${o.shahar})</div>
-                <div style="font-size:12px;color:#f9a8d4;">Siz yoqtirgansiz • Chat ochiq</div>
-              </div>
-              <button class="small-btn" onclick="profilgaLikeBos('${o.id}')">Yozish</button>
+      const u = avail[matchIdx % avail.length];
+      box.innerHTML = `
+        <div class="match-card">
+          <img class="match-photo" src="${u.avatar}" alt="${u.name}" />
+          <div class="match-gradient">
+            <div class="match-name-row">
+              <span>${u.name}</span>
+              <span>${u.age}</span>
+              <span class="crown-badge">👑</span>
+            </div>
+            <div class="match-city">📍 ${u.city}</div>
+            <div class="match-quote">❝ ${u.quote}</div>
+            <div class="match-actions">
+              <button class="circle-act" onclick="matchIdx++; renderMatch();">↩</button>
+              <button class="circle-act" onclick="matchIdx++; renderMatch();">✕</button>
+              <button class="circle-act like" onclick="likeAndOpenChat('${u.id}')">♥</button>
+              <button class="circle-act" onclick="likeAndOpenChat('${u.id}')">★</button>
             </div>
           </div>
-        `;
-      }).join("");
+        </div>
+      `;
     }
 
-    function chatMediaTanlandi(input) {
-      const el = document.getElementById("chatMediaNomi");
-      el.innerText = input.files && input.files[0] ? input.files[0].name : "Fayl tanlanmagan";
+    function likeAndOpenChat(userId) {
+      state.activeChatId = userId;
+      tabOch("sec-suhbat", document.getElementById("bnav-chat"));
     }
 
-    function chatChiz() {
-      const tanlashBox = document.getElementById("chatFoydalanuvchiTanlash");
-      const xabarBox = document.getElementById("chatXabarlar");
-      const sarlavha = document.getElementById("chatSarlavha");
-
-      const faolOdam = HAQIQIY_ODAMLAR.find(o => o.id === state.faolChatId) || HAQIQIY_ODAMLAR[0];
-      state.faolChatId = faolOdam.id;
-
-      tanlashBox.innerHTML = HAQIQIY_ODAMLAR.map(o => {
-        const active = o.id === state.faolChatId ? "primary-btn" : "small-btn";
-        const style = o.id === state.faolChatId ? "width:auto;padding:7px 12px;" : "";
-        return `<button class="${active}" style="${style}" onclick="state.faolChatId='${o.id}'; chatChiz();">${o.ism}</button>`;
-      }).join("");
-
-      const bloklangan = state.bloklanganlar.includes(faolOdam.id);
-      const spam15 = Boolean(state.spam15Kunlik[faolOdam.id]);
-      sarlavha.innerText = faolOdam.ism +
-        (bloklangan ? " (Bloklangan)" : "") +
-        (spam15 ? " (15 kun Spam belgilangan)" : "");
-
-      const msgs = state.suhbatlar[faolOdam.id] || [];
-      if (!msgs.length) {
-        xabarBox.innerHTML = `<div class="card-sub">Hali yozishmalar yo‘q. Birinchi xabarni yuboring!</div>`;
-        return;
-      }
-
-      xabarBox.innerHTML = msgs.map(m => {
-        if (m.ochibKetuvchi && m.korildi && m.kimdan !== "me") {
-          return `<div class="msg them"><i>O‘chib ketadigan media ko‘rildi va o‘chirildi.</i></div>`;
-        }
-        let mediaTag = "";
-        if (m.mediaUrl) {
-          mediaTag = m.mediaType === "video"
-            ? `<video class="msg-media" src="${m.mediaUrl}" controls onplay="mediaKorildi('${faolOdam.id}', '${m.id}')"></video>`
-            : `<img class="msg-media" src="${m.mediaUrl}" alt="Media" onclick="mediaKorildi('${faolOdam.id}', '${m.id}')" />`;
-        }
-        return `
-          <div class="msg ${m.kimdan === "me" ? "me" : "them"}">
-            <div>${m.matn || ""}</div>
-            ${mediaTag}
-            ${m.ochibKetuvchi ? `<div class="ephemeral-note">⏳ Ko‘rilgach o‘chib ketadigan fayl</div>` : ""}
-          </div>
-        `;
-      }).join("");
+    function dmMediaTanlandi(input) {
+      pendingDmFile = (input.files && input.files[0]) || null;
+      document.getElementById("dmMediaName").innerText = pendingDmFile ? pendingDmFile.name : "O‘chib ketadigan media tanlanmagan";
     }
 
-    function mediaKorildi(userId, msgId) {
-      const msgs = state.suhbatlar[userId] || [];
-      const topilgan = msgs.find(x => x.id === msgId);
-      if (topilgan && topilgan.ochibKetuvchi) {
-        setTimeout(() => {
-          topilgan.korildi = true;
-          chatChiz();
-        }, 2500);
-      }
+    function hasBadWord(str) {
+      const low = str.toLowerCase();
+      return BAD_WORDS.some(w => low.includes(w));
     }
 
-    function haqoratBormi(matn) {
-      const past = matn.toLowerCase();
-      return HAQORAT_SOZLAR.some(s => past.includes(s));
-    }
+    function dmYuborish() {
+      if (spamActive()) return alert("Spam vaqtida xabar yubora olmaysiz.");
+      const uid = state.activeChatId;
+      if (state.blockedIds.includes(uid)) return alert("Bu foydalanuvchi bloklangan.");
 
-    function xabarYuborish() {
-      if (spamFaolmi()) {
-        alert("Spam cheklovi vaqtida xabar yubora olmaysiz.");
-        return;
-      }
-      const userId = state.faolChatId;
-      if (state.bloklanganlar.includes(userId)) {
-        alert("Bu foydalanuvchi bloklangan.");
-        return;
-      }
+      const inp = document.getElementById("dmTextInput");
+      const text = inp.value.trim();
+      const ephemeral = document.getElementById("dmEphemeralCheck").checked;
+      if (!text && !pendingDmFile) return;
 
-      const matnEl = document.getElementById("chatMatn");
-      const faylEl = document.getElementById("chatMediaFayl");
-      const ochibKetuvchi = document.getElementById("ochibKetuvchi").checked;
-      const matn = matnEl.value.trim();
-      const fayl = faylEl.files && faylEl.files[0];
-
-      if (!matn && !fayl) {
-        alert("Xabar yozing yoki rasm/video tanlang.");
-        return;
-      }
-
-      if (matn && haqoratBormi(matn)) {
-        spamQoyish(15);
-        alert("Haqoratli so‘z aniqlandi! 15 kunlik SPAM cheklovi qo‘llandi.");
-        matnEl.value = "";
-        return;
+      if (text && hasBadWord(text)) {
+        setSpamDays(15);
+        inp.value = "";
+        return alert("Haqoratli so‘z sabab 15 kunlik SPAM qo‘llandi.");
       }
 
       let mediaUrl = "";
       let mediaType = "";
-      if (fayl) {
-        mediaUrl = URL.createObjectURL(fayl);
-        mediaType = fayl.type.startsWith("video/") ? "video" : "image";
+      if (pendingDmFile) {
+        mediaUrl = URL.createObjectURL(pendingDmFile);
+        mediaType = pendingDmFile.type.startsWith("video/") ? "video" : "image";
       }
 
-      if (!state.suhbatlar[userId]) state.suhbatlar[userId] = [];
-      state.suhbatlar[userId].push({
-        id: "m_" + Date.now(),
-        kimdan: "me",
-        matn,
+      if (!state.chats[uid]) state.chats[uid] = [];
+      state.chats[uid].push({
+        id: "dm_" + Date.now(),
+        fromMe: true,
+        text,
         mediaUrl,
         mediaType,
-        ochibKetuvchi: Boolean(fayl && ochibKetuvchi),
-        korildi: false
+        ephemeral: Boolean(pendingDmFile && ephemeral),
+        seen: false
       });
 
-      matnEl.value = "";
-      faylEl.value = "";
-      document.getElementById("chatMediaNomi").innerText = "Fayl tanlanmagan";
-      chatChiz();
+      inp.value = "";
+      pendingDmFile = null;
+      document.getElementById("dmMediaInput").value = "";
+      document.getElementById("dmMediaName").innerText = "O‘chib ketadigan media tanlanmagan";
+      renderChat();
     }
 
-    function suhbatBlokla() {
-      const userId = state.faolChatId;
-      if (!state.bloklanganlar.includes(userId)) {
-        state.bloklanganlar.push(userId);
-        alert("Foydalanuvchi bloklandi.");
-        chatChiz();
-        tanlashChiz();
+    function consumeEphemeral(uid, msgId) {
+      const list = state.chats[uid] || [];
+      const msg = list.find(m => m.id === msgId);
+      if (msg && msg.ephemeral) {
+        setTimeout(() => {
+          msg.seen = true;
+          renderChat();
+        }, 2000);
       }
     }
 
-    function suhbatSpam15Kun() {
-      const userId = state.faolChatId;
-      state.spam15Kunlik[userId] = Date.now() + 15 * 24 * 60 * 60 * 1000;
-      alert("Foydalanuvchi 15 kunga SPAM deb belgilandi.");
-      chatChiz();
+    function foydalanuvchiBlokla() {
+      const uid = state.activeChatId;
+      if (!state.blockedIds.includes(uid)) state.blockedIds.push(uid);
+      renderChat();
+      renderMatch();
     }
 
-    function skrinshotUrinishiQaydEt() {
-      const suhbatFaol = document.getElementById("sec-suhbat").classList.contains("active");
-      if (suhbatFaol) {
-        spamQoyish(30);
-        alert("Shaxsiy yozishmada skrinshot urinishi qayd etildi! 30 kunlik SPAM qo‘llandi.");
+    function spam15KunQolla() {
+      const uid = state.activeChatId;
+      state.spam15Map[uid] = true;
+      setSpamDays(15);
+      renderChat();
+    }
+
+    function renderChat() {
+      const peer = USERS.find(u => u.id === state.activeChatId) || USERS[0];
+      state.activeChatId = peer.id;
+
+      document.getElementById("dmPeerAva").src = peer.avatar;
+      document.getElementById("dmPeerName").innerText = peer.name;
+      document.getElementById("dmPeerSub").innerText =
+        (state.blockedIds.includes(peer.id) ? "Bloklangan • " : "") +
+        (state.spam15Map[peer.id] ? "15k Spam" : "@" + peer.handle);
+
+      document.getElementById("dmUserChips").innerHTML = USERS.map(u => {
+        const isAct = u.id === peer.id ? "blue" : "";
+        return `<button class="pill-btn ${isAct}" onclick="state.activeChatId='${u.id}'; renderChat();">${u.name}</button>`;
+      }).join("");
+
+      const msgs = state.chats[peer.id] || [];
+      let bodyHtml = `
+        <div class="dm-center-info">
+          <img class="big-ava" src="${peer.avatar}" alt="${peer.name}" />
+          <div style="font-size:15px;font-weight:700;">${peer.name}</div>
+          <div style="font-size:12px;color:#9ca3af;">@${peer.handle} • VelvetPulse</div>
+        </div>
+      `;
+
+      bodyHtml += msgs.map(m => {
+        if (m.ephemeral && m.seen) {
+          return `<div class="dm-msg ${m.fromMe ? "me" : "them"}"><i>O‘chib ketadigan media ko‘rildi va o‘chirildi.</i></div>`;
+        }
+        let mediaTag = "";
+        if (m.mediaUrl) {
+          mediaTag = m.mediaType === "video"
+            ? `<video class="dm-media" src="${m.mediaUrl}" controls onplay="consumeEphemeral('${peer.id}', '${m.id}')"></video>`
+            : `<img class="dm-media" src="${m.mediaUrl}" alt="Media" onclick="consumeEphemeral('${peer.id}', '${m.id}')" />`;
+        }
+        return `
+          <div class="dm-msg ${m.fromMe ? "me" : "them"}">
+            ${m.text ? `<div>${m.text}</div>` : ""}
+            ${mediaTag}
+            ${m.ephemeral ? `<div style="font-size:10px;opacity:0.85;margin-top:4px;">⏳ Ko‘rilgach o‘chadi</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("dmStream").innerHTML = bodyHtml;
+    }
+
+    function renderProfile() {
+      document.getElementById("profAvaImg").src = state.me.avatar;
+      document.getElementById("bnavProfImg").src = state.me.avatar;
+      document.getElementById("profDisplayName").innerText = state.me.name;
+      document.getElementById("profDisplayBio").innerHTML = `@${state.me.handle}<br/>${state.me.bio}`;
+      document.getElementById("profPostsCount").innerText = state.posts.filter(p => p.author === state.me.name).length;
+      document.getElementById("profFollowersCount").innerText = state.me.followers;
+      document.getElementById("profFollowingCount").innerText = state.me.following + state.followingIds.length;
+
+      const disc = USERS.filter(u => !state.dismissedDiscover.includes(u.id));
+      document.getElementById("discoverGrid").innerHTML = disc.slice(0, 2).map(u => {
+        const isF = state.followingIds.includes(u.id);
+        return `
+          <div class="disc-card">
+            <button class="disc-x" onclick="state.dismissedDiscover.push('${u.id}'); renderProfile();">✕</button>
+            <img class="disc-ava" src="${u.avatar}" alt="${u.name}" />
+            <div class="disc-name">${u.name}</div>
+            <div class="disc-sub">${u.followedBy}</div>
+            <button class="pill-btn blue" style="width:100%;" onclick="toggleFollow('${u.id}')">${isF ? "Following" : "Follow"}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleFollow(uid) {
+      if (state.followingIds.includes(uid)) {
+        state.followingIds = state.followingIds.filter(x => x !== uid);
+      } else {
+        state.followingIds.push(uid);
+      }
+      renderProfile();
+    }
+
+    function profRasmOzgartir(input) {
+      if (input.files && input.files[0]) {
+        state.me.avatar = URL.createObjectURL(input.files[0]);
+        renderAll();
       }
     }
 
-    document.addEventListener("keyup", function (e) {
-      if (e.key === "PrintScreen") {
-        skrinshotUrinishiQaydEt();
+    function profModalOch() {
+      document.getElementById("editNameInp").value = state.me.name;
+      document.getElementById("editHandleInp").value = state.me.handle;
+      document.getElementById("editBioInp").value = state.me.bio;
+      document.getElementById("editProfModal").classList.add("open");
+    }
+
+    function profSaqlash() {
+      const n = document.getElementById("editNameInp").value.trim();
+      const h = document.getElementById("editHandleInp").value.trim().replace(/^@/, "");
+      const b = document.getElementById("editBioInp").value.trim();
+      if (n) state.me.name = n;
+      if (h) state.me.handle = h;
+      if (b) state.me.bio = b;
+      document.getElementById("editProfModal").classList.remove("open");
+      renderAll();
+    }
+
+    function profilUlash() {
+      alert("Profil havolasi: https://mamatovtillobek-tech.github.io/#" + state.me.handle);
+    }
+
+    function triggerScreenshotSpam() {
+      if (document.getElementById("sec-suhbat").classList.contains("active")) {
+        setSpamDays(30);
+        alert("Shaxsiy yozishmada skrinshot urinishi! 30 kunlik SPAM qo‘llandi.");
       }
+    }
+
+    document.addEventListener("keyup", e => {
+      if (e.key === "PrintScreen") triggerScreenshotSpam();
     });
 
-    document.addEventListener("visibilitychange", function () {
-      const suhbatFaol = document.getElementById("sec-suhbat").classList.contains("active");
-      if (document.hidden && suhbatFaol) {
-        skrinshotUrinishiQaydEt();
-      }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) triggerScreenshotSpam();
     });
 
-    function hammasiniChiz() {
-      profilYuklash();
-      hikoyalarniChiz();
-      postlarniChiz();
-      tanlashChiz();
-      yoqtirishChiz();
-      chatChiz();
+    function renderAll() {
+      renderSpamBanner();
+      renderStories();
+      renderFeed();
+      renderMatch();
+      renderChat();
+      renderProfile();
     }
 
-    hammasiniChiz();
+    renderAll();
   </script>
 </body>
 </html>
-
